@@ -1,0 +1,21 @@
+{
+  "version": "2.0.0",
+  "options": {
+    "shell": { "executable": "powershell.exe", "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-Command"] }
+  },
+  "tasks": [
+    {
+      "label": "Build all",
+      "type": "shell",
+      "command": ".\\run.ps1 build all",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": "$gcc"
+    },
+    { "label": "Run app from RAM", "type": "shell", "command": ".\\run.ps1 ram ${input:app} -Port ${input:port}", "problemMatcher": "$gcc" },
+    { "label": "Flash app", "type": "shell", "command": ".\\run.ps1 flash ${input:app} -Port ${input:port}", "problemMatcher": "$gcc" }
+  ],
+  "inputs": [
+    { "id": "app", "type": "promptString", "description": "App (see run.ps1 list)", "default": "app_blink" },
+    { "id": "port", "type": "promptString", "description": "Serial port", "default": "COM7" }
+  ]
+}
